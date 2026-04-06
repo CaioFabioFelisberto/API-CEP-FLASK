@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API CEP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <section class="card">
+            <h1>Consulta de CEP</h1>
+            <form action="{{url_for('show_address')}}" method="POST" class="form">
+                <input type="text" name="cep" class="input-cep">
+                <button type="submit" class="btn-enviar">Enviar</button>
+            </form>
+            <ul class="info-list">
+                <li><span class="label">CEP</span><span class="value">{{cep}}</span></li>
+                <li><span class="label">Cidade</span><span class="value">{{localidade}}</span></li>
+                <li><span class="label">UF / Estado</span><span class="value">{{uf}} | {{estado}}</span></li>
+                <li><span class="label">Bairro</span><span class="value">{{bairro}}</span></li>
+                <li><span class="label">Rua</span><span class="value">{{logradouro}}</span></li>
+                <li><span class="label">DDD</span><span class="value">{{ddd}}</span></li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>
